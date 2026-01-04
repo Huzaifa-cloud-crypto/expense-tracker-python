@@ -1,0 +1,46 @@
+expenses_list=[]
+print("Welcome to expense tracker")
+while True:
+    print("==========MENU===============")
+    print("1.Add Expense")
+    print("2.VIEW ALL EXPENSES")
+    print("3.view total amount")
+    print("4.EXIT")
+    
+    choice = int(input("Please Enter Your Choice:"))
+    if choice == 1:
+        date = input("enter the date")
+        category = input("enter the category(food,travel,makeup)")
+        description = input("other deatails")
+        amount = float(input("enter the amount: "))
+        expense = {
+            "date" : date,
+            "category" : category,
+            "description" : description,
+            "amount" : amount
+        }
+        expenses_list.append(expense)
+        print("\nExpenses added successfully")
+#VIEW ALL EXPENSES
+    elif choice == 2:
+        if(len(expenses_list) == 0):
+            print("NO expenses added")
+        else:
+            print("TOTAL EXPENSES")
+            count=1
+            for found in expenses_list:
+                print(f"Expense number{count} --> {found['date']},{found['category']},{found['description']},{found['amount']}")
+                count = count + 1
+#View all expenses
+    elif choice == 3:
+        total = 0
+        for funding in expenses_list:
+            total = total + funding['amount']
+        print("\ntotal expense",total)
+        
+#EXIT
+    elif choice == 4:
+        print("Thanks")
+        break
+    else:
+        print("INVALID CHOICE! TRY AGAIN")
